@@ -146,6 +146,7 @@ class GiveawayAccessibilityService : AccessibilityService() {
                     } else if (System.currentTimeMillis() - lastActionTime > 5000L) {
                         // Enter button never showed up, go back to watching
                         currentState = BotState.WATCHING
+                    }
                 }
                 BotState.ENTERED -> {
                     // Check if giveaway ended or new one started
