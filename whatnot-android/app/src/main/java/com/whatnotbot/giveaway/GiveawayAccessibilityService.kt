@@ -143,7 +143,9 @@ class GiveawayAccessibilityService : AccessibilityService() {
                         handler.postDelayed({
                             currentState = BotState.WATCHING
                         }, COOLDOWN_MS)
-                    }
+                    } else if (System.currentTimeMillis() - lastActionTime > 5000L) {
+                        // Enter button never showed up, go back to watching
+                        currentState = BotState.WATCHING
                 }
                 BotState.ENTERED -> {
                     // Check if giveaway ended or new one started
@@ -234,7 +236,6 @@ class GiveawayAccessibilityService : AccessibilityService() {
     private fun isAlreadyEntered(rootNode: AccessibilityNodeInfo): Boolean {
         // Look for "You're in the Giveaway" text
         val enteredNodes = mutableListOf<AccessibilityNodeInfo>()
-        findNodesByText(rootNode, "in the Giveaway", enteredNodes)
         findNodesByText(rootNode, "in the Giveaway", enteredNodes)
 
         return enteredNodes.isNotEmpty()
