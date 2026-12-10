@@ -234,8 +234,8 @@ class GiveawayAccessibilityService : AccessibilityService() {
     private fun isAlreadyEntered(rootNode: AccessibilityNodeInfo): Boolean {
         // Look for "You're in the Giveaway" text
         val enteredNodes = mutableListOf<AccessibilityNodeInfo>()
-        findNodesByText(rootNode, "You're in the Giveaway", enteredNodes)
-        findNodesByText(rootNode, "You're in", enteredNodes)
+        findNodesByText(rootNode, "in the Giveaway", enteredNodes)
+        findNodesByText(rootNode, "in the Giveaway", enteredNodes)
 
         return enteredNodes.isNotEmpty()
     }
