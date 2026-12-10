@@ -16,7 +16,7 @@ class GiveawayAccessibilityService : AccessibilityService() {
 
     companion object {
         private const val TAG = "GiveawayBot"
-        private const val WHATNOT_PACKAGE = "com.whatnot.whatnot"
+        private const val WHATNOT_PACKAGE = "com.whatnot_mobile"
 
         // Timing constants
         private const val SCAN_INTERVAL_MS = 1000L  // Check every second
@@ -179,7 +179,7 @@ class GiveawayAccessibilityService : AccessibilityService() {
 
             // Badge is typically in top right area (x > half screen width, y < 300)
             val screenWidth = resources.displayMetrics.widthPixels
-            if (bounds.left > screenWidth / 2 && bounds.top < 400) {
+            if (bounds.left > screenWidth / 2 && bounds.top < resources.displayMetrics.heightPixels / 3) {
                 // This looks like the giveaway badge, tap it
                 Log.d(TAG, "Found giveaway badge at: $bounds")
 
@@ -216,7 +216,7 @@ class GiveawayAccessibilityService : AccessibilityService() {
                     node.getBoundsInScreen(bounds)
 
                     // Make sure it's in a reasonable position (top area where card appears)
-                    if (bounds.top < 600) {
+                    if (bounds.top < resources.displayMetrics.heightPixels * 2 / 3) {
                         Log.d(TAG, "Found enter button: $buttonText at $bounds")
 
                         if (performTap(bounds.centerX(), bounds.centerY())) {
