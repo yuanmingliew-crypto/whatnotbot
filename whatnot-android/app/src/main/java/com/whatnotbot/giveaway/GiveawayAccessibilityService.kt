@@ -123,40 +123,19 @@ class GiveawayAccessibilityService : AccessibilityService() {
 
         try {
             when (currentState) {
-                BotState.WATCHING, BotState.IDLE -> {
-                    // Look for giveaway indicators
-                    if (findAndTapGiveawayButton(rootNode)) {
-                        currentState = BotState.ENTERING
-                    } else if (findEnterGiveawayButton(rootNode)) {
-                        // Card is already expanded, tap enter
-                        currentState = BotState.ENTERING
-                    } else if (isAlreadyEntered(rootNode)) {
-                        currentState = BotState.ENTERED
-                        Log.d(TAG, "Already in giveaway, watching for next one")
-                    }
+                BotState.COOLDOWN -> {
+                    // Wait for cooldown
                 }
-                BotState.ENTERING -> {
-                    // Tap the enter button
+                else -> {
                     if (tapEnterButton(rootNode)) {
                         currentState = BotState.COOLDOWN
                         incrementGiveawayCount()
                         handler.postDelayed({
                             currentState = BotState.WATCHING
                         }, COOLDOWN_MS)
-                    } else if (System.currentTimeMillis() - lastActionTime > 5000L) {
-                        // Enter button never showed up, go back to watching
-                        currentState = BotState.WATCHING
-                    }
-                }
-                BotState.ENTERED -> {
-                    // Check if giveaway ended or new one started
-                    if (!isAlreadyEntered(rootNode)) {
-                        currentState = BotState.WATCHING
-                    }
-                }
-                BotState.COOLDOWN -> {
-                    // Wait for cooldown
-                }
+                    } else if (!isAlreadyEntered(rootnode)) {
+                        findAndTapGiveawayButton(rootNode)
+                    }               
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error scanning: ${e.message}")
