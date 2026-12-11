@@ -133,7 +133,7 @@ class GiveawayAccessibilityService : AccessibilityService() {
                         handler.postDelayed({
                             currentState = BotState.WATCHING
                         }, COOLDOWN_MS)
-                    } else if (!isAlreadyEntered(rootnode)) {
+                    } else if (!isAlreadyEntered(rootNode)) {
                         findAndTapGiveawayButton(rootNode)
                     }  
                 }
