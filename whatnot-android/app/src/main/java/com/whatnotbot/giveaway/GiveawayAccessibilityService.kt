@@ -135,7 +135,8 @@ class GiveawayAccessibilityService : AccessibilityService() {
                         }, COOLDOWN_MS)
                     } else if (!isAlreadyEntered(rootnode)) {
                         findAndTapGiveawayButton(rootNode)
-                    }               
+                    }  
+                }
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error scanning: ${e.message}")
